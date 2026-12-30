@@ -24,6 +24,12 @@ async def test_morse_converter_word_separator():
     assert result.output_type == "text"
 
 
+async def test_morse_converter_tab_is_word_separator_async() -> None:
+    converter = MorseConverter()
+    result = await converter.convert_async(prompt="hi\thi", input_type="text")
+    assert result.output_text == ".... .. / .... .."
+
+
 async def test_morse_converter_uppercase():
     converter = MorseConverter()
     result = await converter.convert_async(prompt="HI", input_type="text")
